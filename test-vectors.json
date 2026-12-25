@@ -1,0 +1,1329 @@
+{
+  "algorithmVersion": "1.0.0",
+  "canonicalDeck": [
+    "0-0",
+    "0-1",
+    "0-2",
+    "0-3",
+    "0-4",
+    "0-5",
+    "0-6",
+    "1-1",
+    "1-2",
+    "1-3",
+    "1-4",
+    "1-5",
+    "1-6",
+    "2-2",
+    "2-3",
+    "2-4",
+    "2-5",
+    "2-6",
+    "3-3",
+    "3-4",
+    "3-5",
+    "3-6",
+    "4-4",
+    "4-5",
+    "4-6",
+    "5-5",
+    "5-6",
+    "6-6"
+  ],
+  "vectors": [
+    {
+      "name": "individual_1v1_attempt_0_with_interleaved_draws_receipt",
+      "description": "INDIVIDUAL_1V1, attempt=0, 2 human clientSeeds, local receipt with initialHand (reordered visually) and interleaved drawnTiles (drawIndex 0 and 2, opponent drew 1).",
+      "hand": {
+        "commitmentId": "11111111-1111-4111-8111-111111111111",
+        "matchId": "match-vec-1v1-draw",
+        "handNumber": 1,
+        "gameMode": "INDIVIDUAL_1V1",
+        "algorithmVersion": "1.0.0",
+        "serverSeed": "d938eed00a9c33957205cdb63f2a4b60c2efafbca805bf8772fa85467c7e144c",
+        "serverSeedHash": "89cdb54b440209884d2298320e79ed1ca5538232723e5ca05f64d7c2b5747c63",
+        "seatSeeds": [
+          {
+            "seat": 0,
+            "seed": "5299b3275bfb7ff5d35d6faae3e3a8b40fd971cb2c7d4a90441c0a1828df92b0",
+            "source": "client"
+          },
+          {
+            "seat": 1,
+            "seed": "ce1ac7ff3cf14775e65960c66a513bdd961d08773b07e07e890cc206dcddacfd",
+            "source": "client"
+          }
+        ],
+        "attempt": 0,
+        "deckOrder": [
+          "4-4",
+          "5-5",
+          "2-6",
+          "3-5",
+          "4-5",
+          "1-2",
+          "0-2",
+          "5-6",
+          "0-6",
+          "1-1",
+          "3-6",
+          "2-3",
+          "2-4",
+          "6-6",
+          "3-3",
+          "0-5",
+          "0-4",
+          "0-3",
+          "0-1",
+          "2-2",
+          "1-4",
+          "1-6",
+          "4-6",
+          "3-4",
+          "0-0",
+          "1-3",
+          "1-5",
+          "2-5"
+        ],
+        "expectedDistribution": {
+          "gameMode": "INDIVIDUAL_1V1",
+          "algorithmVersion": "1.0.0",
+          "contributorSeats": [
+            0,
+            1
+          ],
+          "handsBySeat": {
+            "0": [
+              "4-4",
+              "5-5",
+              "2-6",
+              "3-5",
+              "4-5",
+              "1-2"
+            ],
+            "1": [
+              "0-2",
+              "5-6",
+              "0-6",
+              "1-1",
+              "3-6",
+              "2-3"
+            ]
+          },
+          "orderedDistributionSeats": [
+            0,
+            1
+          ],
+          "controlledSeatsByContributor": {
+            "0": [
+              0
+            ],
+            "1": [
+              1
+            ]
+          },
+          "boneyard": [
+            "2-4",
+            "6-6",
+            "3-3",
+            "0-5",
+            "0-4",
+            "0-3",
+            "0-1",
+            "2-2",
+            "1-4",
+            "1-6",
+            "4-6",
+            "3-4",
+            "0-0",
+            "1-3",
+            "1-5",
+            "2-5"
+          ],
+          "drawQueue": [
+            "2-5",
+            "1-5",
+            "1-3",
+            "0-0",
+            "3-4",
+            "4-6",
+            "1-6",
+            "1-4",
+            "2-2",
+            "0-1",
+            "0-3",
+            "0-4",
+            "0-5",
+            "3-3",
+            "6-6",
+            "2-4"
+          ],
+          "dorme": [
+            "2-4",
+            "6-6",
+            "3-3",
+            "0-5",
+            "0-4",
+            "0-3",
+            "0-1",
+            "2-2",
+            "1-4",
+            "1-6",
+            "4-6",
+            "3-4",
+            "0-0",
+            "1-3",
+            "1-5",
+            "2-5"
+          ]
+        }
+      },
+      "localReceipt": {
+        "commitmentId": "11111111-1111-4111-8111-111111111111",
+        "matchId": "match-vec-1v1-draw",
+        "handNumber": 1,
+        "gameMode": "INDIVIDUAL_1V1",
+        "algorithmVersion": "1.0.0",
+        "serverSeedHash": "89cdb54b440209884d2298320e79ed1ca5538232723e5ca05f64d7c2b5747c63",
+        "seat": 0,
+        "clientSeed": "5299b3275bfb7ff5d35d6faae3e3a8b40fd971cb2c7d4a90441c0a1828df92b0",
+        "collectDeadlineAt": "2026-12-01T12:00:01.500Z",
+        "committedAt": "2026-12-01T12:00:00.000Z",
+        "ackAccepted": true,
+        "ackAcceptedAt": "2026-12-01T12:00:00.200Z",
+        "initialHand": [
+          "1-2",
+          "4-5",
+          "3-5",
+          "2-6",
+          "5-5",
+          "4-4"
+        ],
+        "drawnTiles": [
+          {
+            "tile": "2-5",
+            "drawIndex": 0
+          },
+          {
+            "tile": "1-3",
+            "drawIndex": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "individual_1v1_reshuffled_attempt_gt_0",
+      "description": "INDIVIDUAL_1V1 where attempt 0 violated the 4+ doubles (carroças) rule and deterministic reshuffle produced attempt > 0.",
+      "hand": {
+        "commitmentId": "22222222-2222-4222-8222-222222222222",
+        "matchId": "match-vec-reshuffle",
+        "handNumber": 2,
+        "gameMode": "INDIVIDUAL_1V1",
+        "algorithmVersion": "1.0.0",
+        "serverSeed": "72f01ae65126c7e9f7104a4f874970e49e1d8c1066743519a5b517be1a3e7b67",
+        "serverSeedHash": "62f325aabe155023f46df4b57c5c5e1c7962409b3b51ccd0ca5ff2a99c9f3e2d",
+        "seatSeeds": [
+          {
+            "seat": 0,
+            "seed": "d08334f3e66f088851a94205546ce91701b4ff20627a780d45af53bd033040f0",
+            "source": "client"
+          },
+          {
+            "seat": 1,
+            "seed": "687635c851d4a148ae4799ccaa7760accefc2e7a70f7bf1e3203c923890d1a3b",
+            "source": "client"
+          }
+        ],
+        "attempt": 1,
+        "deckOrder": [
+          "4-5",
+          "1-2",
+          "3-5",
+          "1-4",
+          "3-6",
+          "2-6",
+          "0-2",
+          "0-3",
+          "0-1",
+          "1-1",
+          "1-5",
+          "0-4",
+          "2-4",
+          "2-3",
+          "5-6",
+          "3-3",
+          "6-6",
+          "1-3",
+          "4-6",
+          "1-6",
+          "0-0",
+          "2-5",
+          "5-5",
+          "3-4",
+          "2-2",
+          "0-5",
+          "0-6",
+          "4-4"
+        ],
+        "expectedDistribution": {
+          "gameMode": "INDIVIDUAL_1V1",
+          "algorithmVersion": "1.0.0",
+          "contributorSeats": [
+            0,
+            1
+          ],
+          "handsBySeat": {
+            "0": [
+              "4-5",
+              "1-2",
+              "3-5",
+              "1-4",
+              "3-6",
+              "2-6"
+            ],
+            "1": [
+              "0-2",
+              "0-3",
+              "0-1",
+              "1-1",
+              "1-5",
+              "0-4"
+            ]
+          },
+          "orderedDistributionSeats": [
+            0,
+            1
+          ],
+          "controlledSeatsByContributor": {
+            "0": [
+              0
+            ],
+            "1": [
+              1
+            ]
+          },
+          "boneyard": [
+            "2-4",
+            "2-3",
+            "5-6",
+            "3-3",
+            "6-6",
+            "1-3",
+            "4-6",
+            "1-6",
+            "0-0",
+            "2-5",
+            "5-5",
+            "3-4",
+            "2-2",
+            "0-5",
+            "0-6",
+            "4-4"
+          ],
+          "drawQueue": [
+            "4-4",
+            "0-6",
+            "0-5",
+            "2-2",
+            "3-4",
+            "5-5",
+            "2-5",
+            "0-0",
+            "1-6",
+            "4-6",
+            "1-3",
+            "6-6",
+            "3-3",
+            "5-6",
+            "2-3",
+            "2-4"
+          ],
+          "dorme": [
+            "2-4",
+            "2-3",
+            "5-6",
+            "3-3",
+            "6-6",
+            "1-3",
+            "4-6",
+            "1-6",
+            "0-0",
+            "2-5",
+            "5-5",
+            "3-4",
+            "2-2",
+            "0-5",
+            "0-6",
+            "4-4"
+          ]
+        }
+      }
+    },
+    {
+      "name": "doubles_2v2_with_absent_seat",
+      "description": "DOUBLES_2V2 with 3 human clientSeeds and 1 absent human seat.",
+      "hand": {
+        "commitmentId": "33333333-3333-4333-8333-333333333333",
+        "matchId": "match-vec-2v2-absent",
+        "handNumber": 3,
+        "gameMode": "DOUBLES_2V2",
+        "algorithmVersion": "1.0.0",
+        "serverSeed": "fdbb3bb40c17c837ab2b5731f24e194adc0369f20cadea6c5abab773de76ff8a",
+        "serverSeedHash": "313c3c972468e76f5da8e13a3f06e9f65b299151051362d8be95ce05f6fc275e",
+        "seatSeeds": [
+          {
+            "seat": 0,
+            "seed": "262aca319295f80cc375cd00d6a1413cb7f9e674d9fd3355150c6417fda431c2",
+            "source": "client"
+          },
+          {
+            "seat": 1,
+            "seed": "absent",
+            "source": "absent"
+          },
+          {
+            "seat": 2,
+            "seed": "4bfdaec8bb2e64d3f11c25a60c962081361a62d54344b94487ff69099f066bf9",
+            "source": "client"
+          },
+          {
+            "seat": 3,
+            "seed": "5416bc877d2a8dc3c82cfa65c8e7a080b6bb1a61338da43b30425262cb99101e",
+            "source": "client"
+          }
+        ],
+        "attempt": 0,
+        "deckOrder": [
+          "0-0",
+          "0-3",
+          "2-4",
+          "1-5",
+          "2-6",
+          "1-4",
+          "1-1",
+          "0-6",
+          "3-4",
+          "2-5",
+          "1-3",
+          "3-3",
+          "2-3",
+          "4-4",
+          "1-2",
+          "3-5",
+          "1-6",
+          "0-2",
+          "0-5",
+          "0-4",
+          "4-5",
+          "2-2",
+          "3-6",
+          "5-6",
+          "5-5",
+          "0-1",
+          "6-6",
+          "4-6"
+        ],
+        "expectedDistribution": {
+          "gameMode": "DOUBLES_2V2",
+          "algorithmVersion": "1.0.0",
+          "contributorSeats": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "handsBySeat": {
+            "0": [
+              "0-0",
+              "0-3",
+              "2-4",
+              "1-5",
+              "2-6",
+              "1-4"
+            ],
+            "1": [
+              "1-1",
+              "0-6",
+              "3-4",
+              "2-5",
+              "1-3",
+              "3-3"
+            ],
+            "2": [
+              "2-3",
+              "4-4",
+              "1-2",
+              "3-5",
+              "1-6",
+              "0-2"
+            ],
+            "3": [
+              "0-5",
+              "0-4",
+              "4-5",
+              "2-2",
+              "3-6",
+              "5-6"
+            ]
+          },
+          "orderedDistributionSeats": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "controlledSeatsByContributor": {
+            "0": [
+              0
+            ],
+            "1": [
+              1
+            ],
+            "2": [
+              2
+            ],
+            "3": [
+              3
+            ]
+          },
+          "boneyard": [
+            "5-5",
+            "0-1",
+            "6-6",
+            "4-6"
+          ],
+          "drawQueue": [],
+          "dorme": [
+            "5-5",
+            "0-1",
+            "6-6",
+            "4-6"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ffa_4p_with_bot_seats",
+      "description": "FFA_4P free table with 2 human seats and 2 bot seats (source=bot).",
+      "hand": {
+        "commitmentId": "44444444-4444-4444-8444-444444444444",
+        "matchId": "match-vec-ffa-bots",
+        "handNumber": 1,
+        "gameMode": "FFA_4P",
+        "algorithmVersion": "1.0.0",
+        "serverSeed": "4110397f4d1721a91a8548ad74977deb6c7639fdc6c6be88d8de1b488f88a28b",
+        "serverSeedHash": "28264de43c447efae238bae4b7311dc3be0a7db9255d08e9036365441fcd53c7",
+        "seatSeeds": [
+          {
+            "seat": 0,
+            "seed": "f9537eaaea1e7bd67a1c6fe77871c3c796623e5934b0b91421d66a4732b7da32",
+            "source": "client"
+          },
+          {
+            "seat": 1,
+            "seed": "bot",
+            "source": "bot"
+          },
+          {
+            "seat": 2,
+            "seed": "910d0899cb312bac3860a808eaaf5c0a81cecf2d79815edbde31f02921649d1b",
+            "source": "client"
+          },
+          {
+            "seat": 3,
+            "seed": "bot",
+            "source": "bot"
+          }
+        ],
+        "attempt": 0,
+        "deckOrder": [
+          "2-5",
+          "6-6",
+          "0-5",
+          "0-2",
+          "2-2",
+          "3-3",
+          "1-5",
+          "0-3",
+          "3-5",
+          "0-6",
+          "0-1",
+          "4-6",
+          "3-4",
+          "1-3",
+          "2-6",
+          "3-6",
+          "4-4",
+          "5-6",
+          "1-1",
+          "2-4",
+          "5-5",
+          "2-3",
+          "0-4",
+          "1-6",
+          "0-0",
+          "1-2",
+          "1-4",
+          "4-5"
+        ],
+        "expectedDistribution": {
+          "gameMode": "FFA_4P",
+          "algorithmVersion": "1.0.0",
+          "contributorSeats": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "handsBySeat": {
+            "0": [
+              "2-5",
+              "6-6",
+              "0-5",
+              "0-2",
+              "2-2",
+              "3-3"
+            ],
+            "1": [
+              "1-5",
+              "0-3",
+              "3-5",
+              "0-6",
+              "0-1",
+              "4-6"
+            ],
+            "2": [
+              "3-4",
+              "1-3",
+              "2-6",
+              "3-6",
+              "4-4",
+              "5-6"
+            ],
+            "3": [
+              "1-1",
+              "2-4",
+              "5-5",
+              "2-3",
+              "0-4",
+              "1-6"
+            ]
+          },
+          "orderedDistributionSeats": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "controlledSeatsByContributor": {
+            "0": [
+              0
+            ],
+            "1": [
+              1
+            ],
+            "2": [
+              2
+            ],
+            "3": [
+              3
+            ]
+          },
+          "boneyard": [
+            "0-0",
+            "1-2",
+            "1-4",
+            "4-5"
+          ],
+          "drawQueue": [],
+          "dorme": [
+            "0-0",
+            "1-2",
+            "1-4",
+            "4-5"
+          ]
+        }
+      }
+    },
+    {
+      "name": "ffa_4p_three_active_seats_after_forfeit",
+      "description": "FFA_4P round after seat 2 is OUT: only active seats [0, 1, 3] receive 6 tiles and boneyard is empty.",
+      "hand": {
+        "commitmentId": "55555555-5555-4555-8555-555555555555",
+        "matchId": "match-vec-ffa-3active",
+        "handNumber": 4,
+        "gameMode": "FFA_4P",
+        "algorithmVersion": "1.0.0",
+        "serverSeed": "7bc63205d1534ecc635286e500d68a088a81ea7830d717735cb6625d8b965854",
+        "serverSeedHash": "81b55e32c69df73bb9496e70f459e235a1ba9eb8115abbee277cba3bd69480ef",
+        "seatSeeds": [
+          {
+            "seat": 0,
+            "seed": "b1055ea58ebbb133d0fa37791680e8f9b7859b0b97c1b5c653d222c8622529d1",
+            "source": "client"
+          },
+          {
+            "seat": 1,
+            "seed": "831b69c4b686376066e980854aac3d17afcbfb67b31811b8c1576738db40e8c9",
+            "source": "client"
+          },
+          {
+            "seat": 3,
+            "seed": "absent",
+            "source": "absent"
+          }
+        ],
+        "attempt": 0,
+        "deckOrder": [
+          "5-5",
+          "2-6",
+          "4-5",
+          "3-3",
+          "4-6",
+          "2-5",
+          "1-5",
+          "3-6",
+          "3-5",
+          "1-1",
+          "1-6",
+          "5-6",
+          "0-5",
+          "1-2",
+          "0-4",
+          "4-4",
+          "3-4",
+          "2-4",
+          "2-2",
+          "0-1",
+          "0-0",
+          "0-2",
+          "0-6",
+          "6-6",
+          "0-3",
+          "1-4",
+          "2-3",
+          "1-3"
+        ],
+        "expectedDistribution": {
+          "gameMode": "FFA_4P",
+          "algorithmVersion": "1.0.0",
+          "contributorSeats": [
+            0,
+            1,
+            3
+          ],
+          "handsBySeat": {
+            "0": [
+              "5-5",
+              "2-6",
+              "4-5",
+              "3-3",
+              "4-6",
+              "2-5"
+            ],
+            "1": [
+              "1-5",
+              "3-6",
+              "3-5",
+              "1-1",
+              "1-6",
+              "5-6"
+            ],
+            "3": [
+              "0-5",
+              "1-2",
+              "0-4",
+              "4-4",
+              "3-4",
+              "2-4"
+            ]
+          },
+          "orderedDistributionSeats": [
+            0,
+            1,
+            3
+          ],
+          "controlledSeatsByContributor": {
+            "0": [
+              0
+            ],
+            "1": [
+              1
+            ],
+            "3": [
+              3
+            ]
+          },
+          "boneyard": [],
+          "drawQueue": [],
+          "dorme": [
+            "2-2",
+            "0-1",
+            "0-0",
+            "0-2",
+            "0-6",
+            "6-6",
+            "0-3",
+            "1-4",
+            "2-3",
+            "1-3"
+          ]
+        }
+      }
+    },
+    {
+      "name": "doubles_solo_two_contributors_four_hands_receipt",
+      "description": "DOUBLES_SOLO: 2 contributors [0, 1] generate 4 hands (A1=0, B1=1, A2=2, B2=3); local receipt checks BOTH controlled hands [0, 2] for contributor 0.",
+      "hand": {
+        "commitmentId": "66666666-6666-4666-8666-666666666666",
+        "matchId": "match-vec-doubles-solo",
+        "handNumber": 2,
+        "gameMode": "DOUBLES_SOLO",
+        "algorithmVersion": "1.0.0",
+        "serverSeed": "046dc94cd10fe5a9e274846984aa638f4fe0cadc6f451c9681c7246d9df7eec4",
+        "serverSeedHash": "ee75bbe873a8bc5971d4cc33539b569d82bba4723b40295f3ef718816d4aace7",
+        "seatSeeds": [
+          {
+            "seat": 0,
+            "seed": "31214798146c941bdcd417cb9c00cf4cee43847a9abe606f3cbd1778ebddab87",
+            "source": "client"
+          },
+          {
+            "seat": 1,
+            "seed": "b6c817d872ca6b77201692b20c8328f430fe345f3cbc43edec7240418d2ce754",
+            "source": "client"
+          }
+        ],
+        "attempt": 0,
+        "deckOrder": [
+          "0-2",
+          "3-5",
+          "4-6",
+          "2-4",
+          "3-4",
+          "1-6",
+          "1-4",
+          "0-3",
+          "1-1",
+          "1-3",
+          "0-4",
+          "0-0",
+          "2-6",
+          "5-6",
+          "2-3",
+          "2-2",
+          "6-6",
+          "4-4",
+          "4-5",
+          "0-6",
+          "0-1",
+          "1-5",
+          "2-5",
+          "0-5",
+          "3-3",
+          "1-2",
+          "3-6",
+          "5-5"
+        ],
+        "expectedDistribution": {
+          "gameMode": "DOUBLES_SOLO",
+          "algorithmVersion": "1.0.0",
+          "contributorSeats": [
+            0,
+            1
+          ],
+          "handsBySeat": {
+            "0": [
+              "0-2",
+              "3-5",
+              "4-6",
+              "2-4",
+              "3-4",
+              "1-6"
+            ],
+            "1": [
+              "1-4",
+              "0-3",
+              "1-1",
+              "1-3",
+              "0-4",
+              "0-0"
+            ],
+            "2": [
+              "2-6",
+              "5-6",
+              "2-3",
+              "2-2",
+              "6-6",
+              "4-4"
+            ],
+            "3": [
+              "4-5",
+              "0-6",
+              "0-1",
+              "1-5",
+              "2-5",
+              "0-5"
+            ]
+          },
+          "orderedDistributionSeats": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "controlledSeatsByContributor": {
+            "0": [
+              0,
+              2
+            ],
+            "1": [
+              1,
+              3
+            ]
+          },
+          "boneyard": [
+            "3-3",
+            "1-2",
+            "3-6",
+            "5-5"
+          ],
+          "drawQueue": [],
+          "dorme": [
+            "3-3",
+            "1-2",
+            "3-6",
+            "5-5"
+          ]
+        }
+      },
+      "localReceipt": {
+        "commitmentId": "66666666-6666-4666-8666-666666666666",
+        "matchId": "match-vec-doubles-solo",
+        "handNumber": 2,
+        "gameMode": "DOUBLES_SOLO",
+        "algorithmVersion": "1.0.0",
+        "serverSeedHash": "ee75bbe873a8bc5971d4cc33539b569d82bba4723b40295f3ef718816d4aace7",
+        "seat": 0,
+        "clientSeed": "31214798146c941bdcd417cb9c00cf4cee43847a9abe606f3cbd1778ebddab87",
+        "collectDeadlineAt": "2026-12-01T12:05:01.500Z",
+        "committedAt": "2026-12-01T12:05:00.000Z",
+        "ackAccepted": true,
+        "ackAcceptedAt": "2026-12-01T12:05:00.180Z",
+        "initialHand": [
+          "0-2",
+          "3-5",
+          "4-6",
+          "2-4",
+          "3-4",
+          "1-6"
+        ],
+        "initialHands": {
+          "0": [
+            "1-6",
+            "3-4",
+            "2-4",
+            "4-6",
+            "3-5",
+            "0-2"
+          ],
+          "2": [
+            "4-4",
+            "6-6",
+            "2-2",
+            "2-3",
+            "5-6",
+            "2-6"
+          ]
+        },
+        "drawnTiles": []
+      }
+    },
+    {
+      "id": "doubles-solo-7-tiles",
+      "description": "DOUBLES_SOLO with 7 tiles per seat (empty boneyard, 2 contributors -> 4 controlled hands, works for both 3 and 6 targetScore)",
+      "hand": {
+        "commitmentId": "77777777-7777-4777-8777-777777777777",
+        "matchId": "vec-doubles-solo-7p",
+        "handNumber": 1,
+        "gameMode": "DOUBLES_SOLO",
+        "tilesPerPlayer": 7,
+        "algorithmVersion": "1.0.0",
+        "serverSeed": "7777777777777777777777777777777777777777777777777777777777777777",
+        "serverSeedHash": "e29442e61ad354e5cb0831e2e8359e8fb50cf024ad5a8f407c8f9de63bdf7371",
+        "seatSeeds": [
+          {
+            "seat": 0,
+            "seed": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source": "client"
+          },
+          {
+            "seat": 1,
+            "seed": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "source": "client"
+          }
+        ],
+        "attempt": 0,
+        "deckOrder": [
+          "2-5",
+          "1-2",
+          "3-6",
+          "0-1",
+          "4-5",
+          "0-6",
+          "0-2",
+          "0-0",
+          "1-6",
+          "5-5",
+          "4-6",
+          "3-3",
+          "5-6",
+          "0-3",
+          "0-4",
+          "2-3",
+          "3-5",
+          "1-1",
+          "2-6",
+          "0-5",
+          "1-3",
+          "1-5",
+          "2-2",
+          "4-4",
+          "2-4",
+          "6-6",
+          "1-4",
+          "3-4"
+        ],
+        "expectedDistribution": {
+          "gameMode": "DOUBLES_SOLO",
+          "algorithmVersion": "1.0.0",
+          "tilesPerPlayer": 7,
+          "contributorSeats": [
+            0,
+            1
+          ],
+          "handsBySeat": {
+            "0": [
+              "2-5",
+              "1-2",
+              "3-6",
+              "0-1",
+              "4-5",
+              "0-6",
+              "0-2"
+            ],
+            "1": [
+              "0-0",
+              "1-6",
+              "5-5",
+              "4-6",
+              "3-3",
+              "5-6",
+              "0-3"
+            ],
+            "2": [
+              "0-4",
+              "2-3",
+              "3-5",
+              "1-1",
+              "2-6",
+              "0-5",
+              "1-3"
+            ],
+            "3": [
+              "1-5",
+              "2-2",
+              "4-4",
+              "2-4",
+              "6-6",
+              "1-4",
+              "3-4"
+            ]
+          },
+          "orderedDistributionSeats": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "controlledSeatsByContributor": {
+            "0": [
+              0,
+              2
+            ],
+            "1": [
+              1,
+              3
+            ]
+          },
+          "boneyard": [],
+          "drawQueue": [],
+          "dorme": []
+        }
+      },
+      "localReceipt": {
+        "commitmentId": "77777777-7777-4777-8777-777777777777",
+        "matchId": "vec-doubles-solo-7p",
+        "handNumber": 1,
+        "gameMode": "DOUBLES_SOLO",
+        "tilesPerPlayer": 7,
+        "algorithmVersion": "1.0.0",
+        "serverSeedHash": "e29442e61ad354e5cb0831e2e8359e8fb50cf024ad5a8f407c8f9de63bdf7371",
+        "seat": 0,
+        "clientSeed": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "ackAccepted": true,
+        "initialHands": {
+          "0": [
+            "2-5",
+            "1-2",
+            "3-6",
+            "0-1",
+            "4-5",
+            "0-6",
+            "0-2"
+          ],
+          "2": [
+            "0-4",
+            "2-3",
+            "3-5",
+            "1-1",
+            "2-6",
+            "0-5",
+            "1-3"
+          ]
+        },
+        "drawnTiles": []
+      },
+      "name": "doubles-solo-7-tiles"
+    },
+    {
+      "id": "x1-tatico-offered-sets",
+      "description": "X1_TATICO with 12 offered tiles (6 pairs) per player, 4 dorme, no doubles reshuffle (attempt = 0)",
+      "hand": {
+        "commitmentId": "88888888-8888-4888-8888-888888888888",
+        "matchId": "vec-x1-tatico",
+        "handNumber": 1,
+        "gameMode": "X1_TATICO",
+        "algorithmVersion": "1.0.0",
+        "serverSeed": "8888888888888888888888888888888888888888888888888888888888888888",
+        "serverSeedHash": "e8b72e0b71c772f8398f58104fb04c243c67ec46014cb06c22329c49b03d4c86",
+        "seatSeeds": [
+          {
+            "seat": 0,
+            "seed": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "source": "client"
+          },
+          {
+            "seat": 1,
+            "seed": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "source": "client"
+          }
+        ],
+        "attempt": 0,
+        "deckOrder": [
+          "0-1",
+          "0-4",
+          "3-5",
+          "3-4",
+          "1-2",
+          "3-6",
+          "3-3",
+          "0-2",
+          "5-6",
+          "6-6",
+          "0-0",
+          "1-6",
+          "4-5",
+          "2-4",
+          "1-1",
+          "2-3",
+          "0-5",
+          "2-6",
+          "0-6",
+          "2-2",
+          "1-5",
+          "4-4",
+          "4-6",
+          "1-4",
+          "5-5",
+          "1-3",
+          "2-5",
+          "0-3"
+        ],
+        "expectedDistribution": {
+          "gameMode": "X1_TATICO",
+          "algorithmVersion": "1.0.0",
+          "tilesPerPlayer": 6,
+          "contributorSeats": [
+            0,
+            1
+          ],
+          "handsBySeat": {
+            "0": [
+              "0-1",
+              "0-4",
+              "3-5",
+              "3-4",
+              "1-2",
+              "3-6",
+              "3-3",
+              "0-2",
+              "5-6",
+              "6-6",
+              "0-0",
+              "1-6"
+            ],
+            "1": [
+              "4-5",
+              "2-4",
+              "1-1",
+              "2-3",
+              "0-5",
+              "2-6",
+              "0-6",
+              "2-2",
+              "1-5",
+              "4-4",
+              "4-6",
+              "1-4"
+            ]
+          },
+          "offeredSetsBySeat": {
+            "0": [
+              [
+                "0-1",
+                "0-4"
+              ],
+              [
+                "3-5",
+                "3-4"
+              ],
+              [
+                "1-2",
+                "3-6"
+              ],
+              [
+                "3-3",
+                "0-2"
+              ],
+              [
+                "5-6",
+                "6-6"
+              ],
+              [
+                "0-0",
+                "1-6"
+              ]
+            ],
+            "1": [
+              [
+                "4-5",
+                "2-4"
+              ],
+              [
+                "1-1",
+                "2-3"
+              ],
+              [
+                "0-5",
+                "2-6"
+              ],
+              [
+                "0-6",
+                "2-2"
+              ],
+              [
+                "1-5",
+                "4-4"
+              ],
+              [
+                "4-6",
+                "1-4"
+              ]
+            ]
+          },
+          "orderedDistributionSeats": [
+            0,
+            1
+          ],
+          "controlledSeatsByContributor": {
+            "0": [
+              0
+            ],
+            "1": [
+              1
+            ]
+          },
+          "boneyard": [
+            "5-5",
+            "1-3",
+            "2-5",
+            "0-3"
+          ],
+          "drawQueue": [],
+          "dorme": [
+            "5-5",
+            "1-3",
+            "2-5",
+            "0-3"
+          ]
+        }
+      },
+      "name": "x1-tatico-offered-sets",
+      "localReceipt": {
+        "commitmentId": "88888888-8888-4888-8888-888888888888",
+        "matchId": "vec-x1-tatico",
+        "handNumber": 1,
+        "gameMode": "X1_TATICO",
+        "algorithmVersion": "1.0.0",
+        "serverSeedHash": "e8b72e0b71c772f8398f58104fb04c243c67ec46014cb06c22329c49b03d4c86",
+        "seat": 0,
+        "clientSeed": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "ackAccepted": true,
+        "offeredSets": [
+          [
+            "0-1",
+            "0-4"
+          ],
+          [
+            "3-5",
+            "3-4"
+          ],
+          [
+            "1-2",
+            "3-6"
+          ],
+          [
+            "3-3",
+            "0-2"
+          ],
+          [
+            "5-6",
+            "6-6"
+          ],
+          [
+            "0-0",
+            "1-6"
+          ]
+        ],
+        "selectedHand": [
+          "0-1",
+          "0-4",
+          "3-5",
+          "3-4",
+          "1-2",
+          "3-6"
+        ],
+        "discardedTiles": [
+          "3-3",
+          "0-2",
+          "5-6",
+          "6-6",
+          "0-0",
+          "1-6"
+        ],
+        "drawnTiles": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Verificador Independente — Embaralhamento Verificável v1.0.0</title>
+  <style>
+    :root {
+      --bg: #0b1411;
+      --card: #121f1a;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --ok: #4ade80;
+      --warn: #fbbf24;
+      --err: #f87171;
+      --accent: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.55rem; }
+    p.sub { margin: 0 0 20px; color: var(--muted); font-size: 0.92rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 150px;
+      background: #09100e;
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      resize: vertical;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    button {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    button.primary {
+      background: var(--accent);
+      color: #062111;
+      border-color: transparent;
+    }
+    button:hover { filter: brightness(1.08); }
+    .banner {
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+    .banner.ok { background: rgba(74,222,128,0.12); border-color: rgba(74,222,128,0.4); color: var(--ok); }
+    .banner.warn { background: rgba(251,191,36,0.12); border-color: rgba(251,191,36,0.4); color: var(--warn); }
+    .banner.err { background: rgba(248,113,113,0.12); border-color: rgba(248,113,113,0.4); color: var(--err); }
+    .check-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.9rem;
+    }
+    .check-row:last-child { border-bottom: none; }
+    .status-ok { color: var(--ok); font-weight: 700; }
+    .status-warn { color: var(--warn); font-weight: 700; }
+    .status-err { color: var(--err); font-weight: 700; }
+    .status-muted { color: var(--muted); font-weight: 700; }
+    .tiles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .tile {
+      background: #1e293b;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .tile.dorme { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1); }
+    .seat-block { margin-bottom: 12px; }
+    .seat-title { font-size: 0.82rem; color: var(--muted); font-weight: 700; }
+    ul.errors { margin: 8px 0 0; padding-left: 18px; color: var(--err); font-size: 0.86rem; }
+    code { font-family: ui-monospace, monospace; font-size: 0.85em; }
+    footer { margin-top: 24px; color: var(--muted); font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Verificador Independente — Provably Fair v1.0.0</h1>
+    <p class="sub">
+      Executa 100% localmente no seu navegador usando apenas <strong>Web Crypto API nativa</strong> (SHA-256 e HMAC-SHA256),
+      sem dependências externas e sem qualquer chamada aos servidores do DominoClub.
+    </p>
+
+    <div class="card">
+      <div class="grid">
+        <div>
+          <label for="auditInput">Dados da auditoria (JSON da rodada ou pacote copiado do app)</label>
+          <textarea id="auditInput" placeholder='Cole aqui o JSON copiado pelo botão "Copiar dados da auditoria" ou a resposta de /api/fairness/:matchId/:handNumber'></textarea>
+        </div>
+        <div>
+          <label for="receiptInput">Recibo local (opcional — se não vier dentro do pacote acima)</label>
+          <textarea id="receiptInput" placeholder='Opcional: cole aqui o JSON do seu recibo local (commitmentId, serverSeedHash, clientSeed, initialHand / initialHands, drawnTiles)'></textarea>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button id="verifyBtn" class="primary">Verificar agora</button>
+        <button id="clearBtn" type="button">Limpar</button>
+      </div>
+    </div>
+
+    <div id="resultRoot" hidden></div>
+
+    <footer>
+      Especificação congelada <code>algorithmVersion: "1.0.0"</code> · Baralho duplo-6 de 28 pedras · Regra de até 3 carroças por mão inicial (reembaralha com 4+, limite 1000 tentativas).
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const FAIRNESS_ALGORITHM_VERSION = '1.0.0';
+      const MAX_FAIRNESS_ATTEMPTS = 1000;
+      const TILES_PER_HAND = 6;
+      const MAX_DOUBLES_PER_HAND = 3;
+
+      const CANONICAL_DECK = Object.freeze([
+        '0-0', '0-1', '0-2', '0-3', '0-4', '0-5', '0-6',
+        '1-1', '1-2', '1-3', '1-4', '1-5', '1-6',
+        '2-2', '2-3', '2-4', '2-5', '2-6',
+        '3-3', '3-4', '3-5', '3-6',
+        '4-4', '4-5', '4-6',
+        '5-5', '5-6',
+        '6-6',
+      ]);
+
+      const HEX_64_RE = /^[0-9a-f]{64}$/;
+      const CANONICAL_SET = new Set(CANONICAL_DECK);
+      const encoder = new TextEncoder();
+
+      function isValidHex64(s) {
+        return typeof s === 'string' && HEX_64_RE.test(s);
+      }
+
+      function hexToBytes(hex) {
+        if (!isValidHex64(hex)) throw new Error('Seed hex inválida (esperados 64 caracteres hexadecimais minúsculos).');
+        const out = new Uint8Array(32);
+        for (let i = 0; i < 32; i++) {
+          out[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+        }
+        return out;
+      }
+
+      function bytesToHex(bytes) {
+        let out = '';
+        for (let i = 0; i < bytes.length; i++) {
+          out += bytes[i].toString(16).padStart(2, '0');
+        }
+        return out;
+      }
+
+      function normalizeTile(tile) {
+        const parts = String(tile).split('-').map(Number);
+        if (parts.length !== 2 || !Number.isInteger(parts[0]) || !Number.isInteger(parts[1])) {
+          return String(tile);
+        }
+        return parts[0] <= parts[1] ? `${parts[0]}-${parts[1]}` : `${parts[1]}-${parts[0]}`;
+      }
+
+      function isDouble(tile) {
+        const parts = String(tile).split('-');
+        return parts.length === 2 && parts[0] === parts[1];
+      }
+
+      function handsViolateDoublesRule(hands) {
+        for (const hand of hands) {
+          let doubles = 0;
+          for (const t of hand) if (isDouble(t)) doubles++;
+          if (doubles > MAX_DOUBLES_PER_HAND) return true;
+        }
+        return false;
+      }
+
+      function normalizeSeatSeeds(seatSeeds) {
+        if (!Array.isArray(seatSeeds) || seatSeeds.length === 0) {
+          throw new Error('seatSeeds vazio ou inválido.');
+        }
+        const seen = new Set();
+        const out = [];
+        for (const entry of seatSeeds) {
+          const seat = Number(entry.seat);
+          if (!Number.isInteger(seat) || seat < 0 || seat > 3) {
+            throw new Error(`Índice de assento inválido: ${entry.seat}`);
+          }
+          if (seen.has(seat)) throw new Error(`Assento duplicado: ${seat}`);
+          const seed = entry.seed;
+          const source = entry.source;
+          if (source === 'client' && !isValidHex64(seed)) throw new Error(`Semente client inválida no assento ${seat}`);
+          if (source === 'absent' && seed !== 'absent') throw new Error(`Semente absent inválida no assento ${seat}`);
+          if (source === 'bot' && seed !== 'bot') throw new Error(`Semente bot inválida no assento ${seat}`);
+          if (!source && seed !== 'absent' && seed !== 'bot' && !isValidHex64(seed)) {
+            throw new Error(`Formato de semente inválido no assento ${seat}`);
+          }
+          seen.add(seat);
+          out.push({ seat, seed, source: source || (seed === 'absent' ? 'absent' : seed === 'bot' ? 'bot' : 'client') });
+        }
+        out.sort((a, b) => a.seat - b.seat);
+        return out;
+      }
+
+      function distributeDeckForMode(gameMode, deckOrder, contributorSeats, algorithmVersion, tilesPerPlayer) {
+        if (algorithmVersion !== FAIRNESS_ALGORITHM_VERSION) {
+          throw new Error(`algorithmVersion não suportada: ${algorithmVersion}`);
+        }
+        if (!Array.isArray(deckOrder) || deckOrder.length !== 28) {
+          throw new Error('deckOrder deve conter exatamente 28 pedras.');
+        }
+        const uniq = new Set(deckOrder);
+        if (uniq.size !== 28 || deckOrder.some((t) => !CANONICAL_SET.has(t))) {
+          throw new Error('deckOrder não é uma permutação válida das 28 pedras.');
+        }
+
+        const effectiveTiles = Number(tilesPerPlayer) === 7 ? 7 : TILES_PER_HAND;
+        const sortedContributors = [...new Set(contributorSeats)].sort((a, b) => a - b);
+        const handsBySeat = {};
+        const controlledSeatsByContributor = {};
+        let offeredSetsBySeat = undefined;
+        let orderedDistributionSeats = [];
+        let boneyard = [];
+        let drawQueue = [];
+        let dorme = [];
+
+        if (gameMode === 'INDIVIDUAL_1V1') {
+          if (sortedContributors.length !== 2) throw new Error('INDIVIDUAL_1V1 exige 2 assentos.');
+          orderedDistributionSeats = [...sortedContributors];
+          sortedContributors.forEach((seat, idx) => {
+            handsBySeat[seat] = deckOrder.slice(idx * effectiveTiles, (idx + 1) * effectiveTiles);
+            controlledSeatsByContributor[seat] = [seat];
+          });
+          boneyard = deckOrder.slice(2 * effectiveTiles);
+          drawQueue = [...boneyard].reverse();
+          dorme = [...boneyard];
+        } else if (gameMode === 'DOUBLES_2V2') {
+          if (sortedContributors.length !== 4) throw new Error('DOUBLES_2V2 exige 4 assentos.');
+          orderedDistributionSeats = [...sortedContributors];
+          sortedContributors.forEach((seat, idx) => {
+            handsBySeat[seat] = deckOrder.slice(idx * TILES_PER_HAND, (idx + 1) * TILES_PER_HAND);
+            controlledSeatsByContributor[seat] = [seat];
+          });
+          boneyard = deckOrder.slice(24);
+          dorme = [...boneyard];
+        } else if (gameMode === 'FFA_4P') {
+          if (sortedContributors.length < 1 || sortedContributors.length > 4) {
+            throw new Error('FFA_4P exige entre 1 e 4 assentos ativos.');
+          }
+          orderedDistributionSeats = [...sortedContributors];
+          sortedContributors.forEach((seat, idx) => {
+            handsBySeat[seat] = deckOrder.slice(idx * TILES_PER_HAND, (idx + 1) * TILES_PER_HAND);
+            controlledSeatsByContributor[seat] = [seat];
+          });
+          const leftover = deckOrder.slice(sortedContributors.length * TILES_PER_HAND);
+          boneyard = sortedContributors.length === 4 ? [...leftover] : [];
+          dorme = [...leftover];
+        } else if (gameMode === 'DOUBLES_SOLO') {
+          if (sortedContributors.length !== 2 || sortedContributors[0] !== 0 || sortedContributors[1] !== 1) {
+            throw new Error('DOUBLES_SOLO exige 2 contribuidores [0, 1].');
+          }
+          orderedDistributionSeats = [0, 1, 2, 3];
+          for (let seat = 0; seat < 4; seat++) {
+            handsBySeat[seat] = deckOrder.slice(seat * effectiveTiles, (seat + 1) * effectiveTiles);
+          }
+          controlledSeatsByContributor[0] = [0, 2];
+          controlledSeatsByContributor[1] = [1, 3];
+          boneyard = deckOrder.slice(4 * effectiveTiles);
+          dorme = [...boneyard];
+        } else if (gameMode === 'X1_TATICO') {
+          if (sortedContributors.length !== 2) throw new Error('X1_TATICO exige 2 assentos.');
+          orderedDistributionSeats = [...sortedContributors];
+          offeredSetsBySeat = {};
+          sortedContributors.forEach((seat, idx) => {
+            const slice = deckOrder.slice(idx * 12, (idx + 1) * 12);
+            handsBySeat[seat] = slice;
+            const sets = [];
+            for (let i = 0; i < 6; i++) sets.push([slice[i * 2], slice[i * 2 + 1]]);
+            offeredSetsBySeat[seat] = sets;
+            controlledSeatsByContributor[seat] = [seat];
+          });
+          boneyard = deckOrder.slice(24);
+          dorme = [...boneyard];
+        } else {
+          throw new Error(`Modo não suportado na v1.0.0: ${gameMode}`);
+        }
+
+        return {
+          gameMode,
+          algorithmVersion,
+          tilesPerPlayer: (gameMode === 'INDIVIDUAL_1V1' || gameMode === 'DOUBLES_SOLO') ? effectiveTiles : TILES_PER_HAND,
+          contributorSeats: sortedContributors,
+          handsBySeat,
+          ...(offeredSetsBySeat ? { offeredSetsBySeat } : {}),
+          orderedDistributionSeats,
+          controlledSeatsByContributor,
+          boneyard,
+          drawQueue,
+          dorme,
+        };
+      }
+
+      async function sha256RawHex(bytes) {
+        const digest = await crypto.subtle.digest('SHA-256', bytes);
+        return bytesToHex(new Uint8Array(digest));
+      }
+
+      async function shuffleDeckForAttemptWebCrypto(params) {
+        const keyBytes = hexToBytes(params.serverSeed);
+        const hmacKey = await crypto.subtle.importKey(
+          'raw',
+          keyBytes,
+          { name: 'HMAC', hash: 'SHA-256' },
+          false,
+          ['sign'],
+        );
+        const ordered = normalizeSeatSeeds(params.seatSeeds);
+        const orderedSeatsStr = ordered.map((s) => `${s.seat}:${s.seed}`).join(',');
+        const prefix = `v=${params.algorithmVersion}|match=${params.matchId}|hand=${params.handNumber}|mode=${params.gameMode}|seats=${orderedSeatsStr}|attempt=${params.attempt}|counter=`;
+
+        let counter = 0;
+        let view = null;
+        let wordIndex = 8;
+
+        async function nextUint32() {
+          if (wordIndex >= 8 || !view) {
+            const payload = `${prefix}${counter}`;
+            const sig = await crypto.subtle.sign('HMAC', hmacKey, encoder.encode(payload));
+            view = new DataView(sig);
+            counter += 1;
+            wordIndex = 0;
+          }
+          const val = view.getUint32(wordIndex * 4, false);
+          wordIndex += 1;
+          return val;
+        }
+
+        async function nextInt(bound) {
+          const limit = Math.floor(0x100000000 / bound) * bound;
+          while (true) {
+            const val = await nextUint32();
+            if (val < limit) return val % bound;
+          }
+        }
+
+        const deck = [...CANONICAL_DECK];
+        for (let i = deck.length - 1; i >= 1; i--) {
+          const j = await nextInt(i + 1);
+          const tmp = deck[i];
+          deck[i] = deck[j];
+          deck[j] = tmp;
+        }
+        return deck;
+      }
+
+      function compareMultisets(expectedTiles, actualTiles) {
+        const counts = new Map();
+        for (const t of expectedTiles) {
+          const k = normalizeTile(t);
+          counts.set(k, (counts.get(k) || 0) + 1);
+        }
+        const extra = [];
+        for (const t of actualTiles) {
+          const k = normalizeTile(t);
+          const cur = counts.get(k) || 0;
+          if (cur > 0) counts.set(k, cur - 1);
+          else extra.push(k);
+        }
+        const missing = [];
+        for (const [k, rem] of counts.entries()) {
+          for (let i = 0; i < rem; i++) missing.push(k);
+        }
+        return { match: missing.length === 0 && extra.length === 0, missing, extra };
+      }
+
+      async function verifyAuditPayload(hand, receipt) {
+        const errors = [];
+        const receiptErrors = [];
+
+        const algorithmVersion = hand.algorithmVersion || FAIRNESS_ALGORITHM_VERSION;
+        if (algorithmVersion !== FAIRNESS_ALGORITHM_VERSION) {
+          errors.push(`algorithmVersion não suportada: ${algorithmVersion}`);
+          return { valid: false, errors, receiptErrors };
+        }
+
+        const serverSeedFormatOk = isValidHex64(hand.serverSeed);
+        if (!serverSeedFormatOk) {
+          errors.push('serverSeed inválida (deve ter 64 caracteres hexadecimais minúsculos).');
+        }
+
+        let serverSeedHashOk = false;
+        let computedHash = null;
+        if (serverSeedFormatOk) {
+          computedHash = await sha256RawHex(hexToBytes(hand.serverSeed));
+          serverSeedHashOk = computedHash === hand.serverSeedHash;
+          if (!serverSeedHashOk) {
+            errors.push(`SHA-256(serverSeedBytes) = ${computedHash}, mas serverSeedHash = ${hand.serverSeedHash}`);
+          }
+        }
+
+        let orderedSeeds = [];
+        try {
+          orderedSeeds = normalizeSeatSeeds(hand.seatSeeds);
+        } catch (err) {
+          errors.push(err.message);
+          return {
+            valid: false,
+            serverSeedFormatOk,
+            serverSeedHashOk,
+            priorAttemptsOk: false,
+            finalAttemptOk: false,
+            deckMatchesOk: false,
+            humanContributionConfirmed: false,
+            distribution: null,
+            receiptStatus: receipt ? 'divergent' : 'absent',
+            errors,
+            receiptErrors,
+          };
+        }
+
+        const humanContributionConfirmed = orderedSeeds.some((s) => s.source === 'client');
+        const contributorSeats = orderedSeeds.map((s) => s.seat);
+        const attempt = Number(hand.attempt);
+        if (!Number.isInteger(attempt) || attempt < 0 || attempt >= MAX_FAIRNESS_ATTEMPTS) {
+          errors.push(`attempt inválido: ${hand.attempt}`);
+        }
+
+        let priorAttemptsOk = true;
+        let finalAttemptOk = false;
+        let deckMatchesOk = false;
+        let distribution = null;
+
+        const effectiveTiles = Number(hand.tilesPerPlayer) === 7 ? 7 : TILES_PER_HAND;
+        const skipDoublesReshuffle = hand.gameMode === 'X1_TATICO';
+        if (serverSeedFormatOk && Number.isInteger(attempt) && attempt >= 0 && attempt < MAX_FAIRNESS_ATTEMPTS) {
+          if (skipDoublesReshuffle && attempt !== 0) {
+            priorAttemptsOk = false;
+            errors.push(`X1_TATICO não reembaralha conjuntos oferecidos; esperado attempt=0, recebido ${attempt}.`);
+          } else {
+            for (let a = 0; a < attempt; a++) {
+              const priorDeck = await shuffleDeckForAttemptWebCrypto({
+                serverSeed: hand.serverSeed,
+                matchId: hand.matchId,
+                handNumber: Number(hand.handNumber),
+                gameMode: hand.gameMode,
+                seatSeeds: orderedSeeds,
+                attempt: a,
+                algorithmVersion,
+              });
+              const priorDist = distributeDeckForMode(hand.gameMode, priorDeck, contributorSeats, algorithmVersion, effectiveTiles);
+              const priorHands = priorDist.orderedDistributionSeats.map((s) => priorDist.handsBySeat[s]);
+              if (!handsViolateDoublesRule(priorHands)) {
+                priorAttemptsOk = false;
+                errors.push(`A tentativa ${a} NÃO violou a regra de 4+ carroças — reembaralhamento até ${attempt} é inválido.`);
+                break;
+              }
+            }
+          }
+
+          const recomputedDeck = await shuffleDeckForAttemptWebCrypto({
+            serverSeed: hand.serverSeed,
+            matchId: hand.matchId,
+            handNumber: Number(hand.handNumber),
+            gameMode: hand.gameMode,
+            seatSeeds: orderedSeeds,
+            attempt,
+            algorithmVersion,
+          });
+          distribution = distributeDeckForMode(hand.gameMode, recomputedDeck, contributorSeats, algorithmVersion, effectiveTiles);
+          const finalHands = distribution.orderedDistributionSeats.map((s) => distribution.handsBySeat[s]);
+          finalAttemptOk = skipDoublesReshuffle || !handsViolateDoublesRule(finalHands);
+          if (!finalAttemptOk) errors.push(`A tentativa final (${attempt}) viola a regra de 4+ carroças.`);
+
+          deckMatchesOk =
+            Array.isArray(hand.deckOrder)
+            && hand.deckOrder.length === recomputedDeck.length
+            && recomputedDeck.every((t, i) => hand.deckOrder[i] === t);
+          if (!deckMatchesOk) errors.push('O deckOrder informado diverge do baralho recalculado.');
+        }
+
+        // Optional local receipt comparison
+        let receiptStatus = 'absent';
+        let receiptCommitmentOk = null;
+        let receiptClientSeedOk = null;
+        let receiptInitialHandOk = null;
+        let receiptDrawnTilesOk = null;
+
+        if (receipt) {
+          const expectedTilesForCommit =
+            (hand.gameMode === 'INDIVIDUAL_1V1' || hand.gameMode === 'DOUBLES_SOLO')
+              ? effectiveTiles
+              : TILES_PER_HAND;
+          const receiptTiles = Number(receipt.tilesPerPlayer) === 7 ? 7 : TILES_PER_HAND;
+          const tilesMatch = receipt.tilesPerPlayer === undefined
+            ? expectedTilesForCommit === TILES_PER_HAND
+            : receiptTiles === expectedTilesForCommit;
+
+          receiptCommitmentOk =
+            receipt.commitmentId === hand.commitmentId
+            && receipt.matchId === hand.matchId
+            && Number(receipt.handNumber) === Number(hand.handNumber)
+            && receipt.gameMode === hand.gameMode
+            && tilesMatch
+            && (receipt.algorithmVersion || FAIRNESS_ALGORITHM_VERSION) === algorithmVersion
+            && receipt.serverSeedHash === hand.serverSeedHash;
+          if (!receiptCommitmentOk) {
+            receiptErrors.push(
+              tilesMatch
+                ? 'Campos do compromisso (commitmentId/matchId/handNumber/gameMode/algorithmVersion/serverSeedHash) divergem do recibo local.'
+                : `tilesPerPlayer do recibo (${receiptTiles}) diverge do compromisso (${expectedTilesForCommit}).`,
+            );
+          }
+
+          const seatEntry = orderedSeeds.find((s) => s.seat === Number(receipt.seat));
+          if (!seatEntry) {
+            receiptClientSeedOk = false;
+            receiptErrors.push(`Assento ${receipt.seat} do recibo não existe em seatSeeds.`);
+          } else if (receipt.ackAccepted === true || (receipt.ackAccepted === undefined && isValidHex64(receipt.clientSeed))) {
+            receiptClientSeedOk = seatEntry.source === 'client' && seatEntry.seed === receipt.clientSeed;
+            if (!receiptClientSeedOk) {
+              receiptErrors.push(`clientSeed confirmada no recibo (${receipt.clientSeed}) não coincide com seatSeeds (${seatEntry.seed}).`);
+            }
+          } else {
+            receiptClientSeedOk = true;
+          }
+
+          if (distribution) {
+            const controlledSeats = distribution.controlledSeatsByContributor[Number(receipt.seat)] || [Number(receipt.seat)];
+            if (hand.gameMode === 'X1_TATICO') {
+              const expectedSets = distribution.offeredSetsBySeat && distribution.offeredSetsBySeat[Number(receipt.seat)];
+              if (Array.isArray(receipt.offeredSets) && receipt.offeredSets.length > 0) {
+                if (!expectedSets || receipt.offeredSets.length !== 6) {
+                  receiptInitialHandOk = false;
+                  receiptErrors.push(`X1 Tático exige exatamente 6 pares oferecidos (12 pedras); recibo possui ${receipt.offeredSets.length}.`);
+                } else {
+                  receiptInitialHandOk = true;
+                  for (let i = 0; i < 6; i++) {
+                    const actualPair = receipt.offeredSets[i];
+                    if (!Array.isArray(actualPair) || actualPair.length !== 2) {
+                      receiptInitialHandOk = false;
+                      receiptErrors.push(`Par oferecido #${i + 1} malformado no recibo.`);
+                      continue;
+                    }
+                    const pairCmp = compareMultisets(expectedSets[i], actualPair);
+                    if (!pairCmp.match) {
+                      receiptInitialHandOk = false;
+                      receiptErrors.push(`Divergência na composição do par oferecido #${i + 1} (faltando: [${pairCmp.missing.join(', ')}], extras: [${pairCmp.extra.join(', ')}]).`);
+                    }
+                  }
+                  if (receiptInitialHandOk && Array.isArray(receipt.selectedHand) && receipt.selectedHand.length > 0) {
+                    const combos = [];
+                    for (let a = 0; a < 6; a++) {
+                      for (let b = a + 1; b < 6; b++) {
+                        for (let c = b + 1; c < 6; c++) combos.push([a, b, c]);
+                      }
+                    }
+                    let matchedCombo = null;
+                    for (const combo of combos) {
+                      const candidate = [...expectedSets[combo[0]], ...expectedSets[combo[1]], ...expectedSets[combo[2]]];
+                      if (compareMultisets(candidate, receipt.selectedHand).match) {
+                        matchedCombo = combo;
+                        break;
+                      }
+                    }
+                    if (!matchedCombo) {
+                      receiptInitialHandOk = false;
+                      receiptErrors.push('Mão selecionada no X1 Tático não corresponde a 3 dos 6 pares oferecidos.');
+                    } else {
+                      const chosenTiles = [
+                        ...expectedSets[matchedCombo[0]],
+                        ...expectedSets[matchedCombo[1]],
+                        ...expectedSets[matchedCombo[2]],
+                      ];
+                      if (handsViolateDoublesRule([chosenTiles])) {
+                        receiptInitialHandOk = false;
+                        receiptErrors.push('Mão selecionada no X1 Tático viola o limite de 3 carroças.');
+                      }
+                      if (Array.isArray(receipt.discardedTiles) && receipt.discardedTiles.length > 0) {
+                        const discardedExpected = expectedSets
+                          .filter((_s, idx) => !matchedCombo.includes(idx))
+                          .flat();
+                        if (!compareMultisets(discardedExpected, receipt.discardedTiles).match) {
+                          receiptInitialHandOk = false;
+                          receiptErrors.push('Pedras descartadas no X1 Tático divergem dos 3 pares não escolhidos.');
+                        }
+                      }
+                    }
+                  }
+                }
+              } else {
+                receiptInitialHandOk = null;
+              }
+            } else if (receipt.initialHands && typeof receipt.initialHands === 'object' && Object.keys(receipt.initialHands).length > 0) {
+              receiptInitialHandOk = true;
+              for (const distSeat of controlledSeats) {
+                const expected = distribution.handsBySeat[distSeat] || [];
+                const actual = receipt.initialHands[distSeat] || receipt.initialHands[String(distSeat)];
+                if (!Array.isArray(actual)) {
+                  receiptInitialHandOk = false;
+                  receiptErrors.push(`Mão inicial do assento controlado ${distSeat} ausente no recibo.`);
+                  continue;
+                }
+                const cmp = compareMultisets(expected, actual);
+                if (!cmp.match) {
+                  receiptInitialHandOk = false;
+                  receiptErrors.push(`Divergência na mão do assento ${distSeat} (faltando: [${cmp.missing.join(', ')}], extras/duplicadas: [${cmp.extra.join(', ')}]).`);
+                }
+              }
+            } else if (Array.isArray(receipt.initialHand) && receipt.initialHand.length > 0) {
+              if (controlledSeats.length > 1) {
+                const expected = distribution.handsBySeat[controlledSeats[0]] || [];
+                const cmp = compareMultisets(expected, receipt.initialHand);
+                if (!cmp.match) {
+                  receiptInitialHandOk = false;
+                  receiptErrors.push(`Divergência em initialHand (faltando: [${cmp.missing.join(', ')}], extras/duplicadas: [${cmp.extra.join(', ')}]).`);
+                } else {
+                  receiptInitialHandOk = null;
+                }
+              } else {
+                const expected = distribution.handsBySeat[controlledSeats[0]] || [];
+                const cmp = compareMultisets(expected, receipt.initialHand);
+                receiptInitialHandOk = cmp.match;
+                if (!cmp.match) {
+                  receiptErrors.push(`Divergência em initialHand (faltando: [${cmp.missing.join(', ')}], extras/duplicadas: [${cmp.extra.join(', ')}]).`);
+                }
+              }
+            }
+
+            if (Array.isArray(receipt.drawnTiles) && receipt.drawnTiles.length > 0) {
+              receiptDrawnTilesOk = true;
+              const seenIndices = new Set();
+              for (const dt of receipt.drawnTiles) {
+                const idx = Number(dt.drawIndex);
+                const actual = normalizeTile(dt.tile);
+                if (!Number.isInteger(idx) || idx < 0 || idx >= distribution.drawQueue.length || seenIndices.has(idx)) {
+                  receiptDrawnTilesOk = false;
+                  receiptErrors.push(`drawIndex inválido ou duplicado: ${dt.drawIndex}`);
+                  continue;
+                }
+                seenIndices.add(idx);
+                const expected = distribution.drawQueue[idx];
+                if (expected !== actual) {
+                  receiptDrawnTilesOk = false;
+                  receiptErrors.push(`Compra drawIndex=${idx}: esperado ${expected}, recebido ${actual}.`);
+                }
+              }
+            } else {
+              receiptDrawnTilesOk = true;
+            }
+          }
+
+          const hasReceiptDivergence =
+            receiptCommitmentOk === false
+            || receiptClientSeedOk === false
+            || receiptInitialHandOk === false
+            || receiptDrawnTilesOk === false;
+
+          receiptStatus = hasReceiptDivergence
+            ? 'divergent'
+            : (receiptCommitmentOk === true && receiptInitialHandOk === true && receiptDrawnTilesOk === true)
+              ? 'matched'
+              : 'partial';
+        }
+
+        const valid =
+          serverSeedFormatOk
+          && serverSeedHashOk
+          && priorAttemptsOk
+          && finalAttemptOk
+          && deckMatchesOk
+          && receiptStatus !== 'divergent';
+
+        return {
+          valid,
+          serverSeedFormatOk,
+          serverSeedHashOk,
+          priorAttemptsOk,
+          finalAttemptOk,
+          deckMatchesOk,
+          humanContributionConfirmed,
+          distribution,
+          attempt,
+          receiptStatus,
+          receiptCommitmentOk,
+          receiptClientSeedOk,
+          receiptInitialHandOk,
+          receiptDrawnTilesOk,
+          errors,
+          receiptErrors,
+        };
+      }
+
+      // Expose verifier engine on window for automated parity testing if needed
+      window.DominoClubFairnessVerifier = {
+        verifyAuditPayload,
+        shuffleDeckForAttemptWebCrypto,
+        distributeDeckForMode,
+        compareMultisets,
+        sha256RawHex,
+      };
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderResult(res) {
+        const root = document.getElementById('resultRoot');
+        root.hidden = false;
+
+        let bannerClass = 'err';
+        let bannerText = '❌ Verificação falhou — divergência detectada.';
+        if (res.valid) {
+          if (res.humanContributionConfirmed) {
+            bannerClass = 'ok';
+            bannerText = res.receiptStatus === 'matched'
+              ? '✅ Embaralhamento reproduzido com contribuição humana confirmada e recibo local completo conferido!'
+              : res.receiptStatus === 'partial'
+                ? '✅ Embaralhamento reproduzido com contribuição humana (verificação parcial do recibo — mão/conjuntos ausentes).'
+                : '✅ Embaralhamento reproduzido com contribuição humana confirmada (recibo local não informado).';
+          } else {
+            bannerClass = 'warn';
+            bannerText = '⚠️ Embaralhamento reproduzido matematicamente, porém SEM contribuição humana confirmada.';
+          }
+        }
+
+        const row = (label, text, cls) =>
+          `<div class="check-row"><span>${esc(label)}</span><span class="${cls}">${esc(text)}</span></div>`;
+
+        const receiptLabel =
+          res.receiptStatus === 'matched'
+            ? { text: '✅ Verificação completa com o recibo local', cls: 'status-ok' }
+            : res.receiptStatus === 'partial'
+              ? { text: '⚠️ Verificação parcial (compromisso conferido, mão/conjuntos ausentes no recibo)', cls: 'status-warn' }
+              : res.receiptStatus === 'divergent'
+                ? { text: '❌ Divergência comprovada com o recibo local', cls: 'status-err' }
+                : { text: '— Recibo local ausente (indisponível)', cls: 'status-muted' };
+
+        let distHtml = '';
+        if (res.distribution) {
+          const d = res.distribution;
+          const seatsHtml = d.orderedDistributionSeats.map((seat) => {
+            const label = d.gameMode === 'DOUBLES_SOLO'
+              ? `Assento ${seat} (${seat % 2 === 0 ? 'Jogador A' : 'Jogador B'} · Mão ${seat < 2 ? 1 : 2})`
+              : d.gameMode === 'X1_TATICO'
+                ? `Assento ${seat} (6 pares oferecidos)`
+                : `Assento ${seat}`;
+            const chips = d.gameMode === 'X1_TATICO' && d.offeredSetsBySeat && d.offeredSetsBySeat[seat]
+              ? d.offeredSetsBySeat[seat].map((pair, idx) => `<span class="tile">P${idx + 1}: ${esc(pair[0])} · ${esc(pair[1])}</span>`).join('')
+              : (d.handsBySeat[seat] || []).map((t) => `<span class="tile">${esc(t)}</span>`).join('');
+            return `<div class="seat-block"><div class="seat-title">${esc(label)}</div><div class="tiles">${chips}</div></div>`;
+          }).join('');
+          const dormeList = d.drawQueue.length > 0 ? d.drawQueue : d.dorme;
+          const dormeLabel = d.drawQueue.length > 0
+            ? 'Fila de compras do dorme (índice global 0 → fim)'
+            : 'Dorme / fora de jogo';
+          const dormeChips = dormeList.map((t, i) =>
+            `<span class="tile dorme">${d.drawQueue.length > 0 ? `#${i}: ` : ''}${esc(t)}</span>`,
+          ).join('');
+          distHtml = `
+            <div class="card">
+              <div class="seat-title" style="margin-bottom:10px;color:#fff;">Distribuição derivada (${esc(d.gameMode)} · v${esc(d.algorithmVersion)})</div>
+              ${seatsHtml}
+              ${dormeList.length > 0 ? `<div class="seat-block"><div class="seat-title">${esc(dormeLabel)}</div><div class="tiles">${dormeChips}</div></div>` : ''}
+            </div>
+          `;
+        }
+
+        const allErrors = [...(res.errors || []), ...(res.receiptErrors || [])];
+        const errorsHtml = allErrors.length > 0
+          ? `<ul class="errors">${allErrors.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>`
+          : '';
+
+        root.innerHTML = `
+          <div class="banner ${bannerClass}">${esc(bannerText)}</div>
+          <div class="card">
+            ${row('1. Formato serverSeed e SHA-256(32 bytes brutos)', res.serverSeedFormatOk && res.serverSeedHashOk ? '✅ Conferido' : '❌ Falhou', res.serverSeedFormatOk && res.serverSeedHashOk ? 'status-ok' : 'status-err')}
+            ${row('2. Tentativas anteriores (0..' + Math.max(0, (res.attempt || 0) - 1) + ') violaram 4+ carroças', res.priorAttemptsOk ? (res.attempt === 0 ? '✅ 0 reembaralhamentos' : '✅ Todas justificadas') : '❌ Inválido', res.priorAttemptsOk ? 'status-ok' : 'status-err')}
+            ${row('3. Tentativa final válida e deckOrder idêntico', res.finalAttemptOk && res.deckMatchesOk ? '✅ Reproduzido exatamente' : '❌ Divergente', res.finalAttemptOk && res.deckMatchesOk ? 'status-ok' : 'status-err')}
+            ${row('4. Contribuição humana confirmada', res.humanContributionConfirmed ? '✅ Sim (pelo menos 1 clientSeed)' : '⚠️ Nenhuma contribuição humana', res.humanContributionConfirmed ? 'status-ok' : 'status-warn')}
+            ${row('5. Conferência com recibo local', receiptLabel.text, receiptLabel.cls)}
+            ${errorsHtml}
+          </div>
+          ${distHtml}
+        `;
+      }
+
+      document.getElementById('verifyBtn').addEventListener('click', async () => {
+        const auditRaw = document.getElementById('auditInput').value.trim();
+        const receiptRaw = document.getElementById('receiptInput').value.trim();
+        if (!auditRaw) {
+          alert('Cole os dados JSON da auditoria para verificar.');
+          return;
+        }
+        try {
+          const parsed = JSON.parse(auditRaw);
+          const hand = parsed.hand ? parsed.hand : parsed;
+          const receipt = receiptRaw ? JSON.parse(receiptRaw) : (parsed.localReceipt || null);
+          const res = await verifyAuditPayload(hand, receipt);
+          renderResult(res);
+        } catch (err) {
+          renderResult({
+            valid: false,
+            serverSeedFormatOk: false,
+            serverSeedHashOk: false,
+            priorAttemptsOk: false,
+            finalAttemptOk: false,
+            deckMatchesOk: false,
+            humanContributionConfirmed: false,
+            receiptStatus: 'absent',
+            errors: ['JSON inválido: ' + (err && err.message ? err.message : String(err))],
+            receiptErrors: [],
+          });
+        }
+      });
+
+      document.getElementById('clearBtn').addEventListener('click', () => {
+        document.getElementById('auditInput').value = '';
+        document.getElementById('receiptInput').value = '';
+        document.getElementById('resultRoot').hidden = true;
+      });
+    })();
+  </script>
+</body>
+</html>
